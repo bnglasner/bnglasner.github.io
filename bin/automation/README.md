@@ -2,10 +2,10 @@
 
 Two Windows scheduled tasks keep generated data on the site current. They replaced GitHub's scheduler on 2026-12-29: GitHub started the weekly job 9 to 20 hours late, and Google Scholar throttled its runners.
 
-| Task                        | Runs (Eastern)                               | Script                                                        | Files it may change   |
-| --------------------------- | -------------------------------------------- | ------------------------------------------------------------- | --------------------- |
-| `bnglasner-site-labor-data` | Daily at 8:40 a.m., 9:10 a.m., and 1:00 p.m. | `bin/update_labor_data.py`, then `bin/validate_labor_data.py` | `assets/data/labor/`  |
-| `bnglasner-site-scholar`    | Mondays at 7:00 a.m.                         | `bin/update_scholar_citations.py`                             | `_data/citations.yml` |
+| Task                        | Runs (Eastern)                                          | Script                                                        | Files it may change   |
+| --------------------------- | ------------------------------------------------------- | ------------------------------------------------------------- | --------------------- |
+| `bnglasner-site-labor-data` | BLS release days at 8:40 a.m., 9:10 a.m., and 1:00 p.m. | `bin/update_labor_data.py`, then `bin/validate_labor_data.py` | `assets/data/labor/`  |
+| `bnglasner-site-scholar`    | Mondays at 7:00 a.m.                                    | `bin/update_scholar_citations.py`                             | `_data/citations.yml` |
 
 ## How a run works
 
@@ -17,7 +17,18 @@ Two Windows scheduled tasks keep generated data on the site current. They replac
 4. Commits the job's own files if they changed, and pushes to `main`. The push triggers the normal deploy.
 5. Appends to `C:\Users\Research\site-automation\logs\<job>.log`. Each run ends with `OK`, `NOCHANGE`, `SKIP`, or `FAIL`.
 
-The labor task runs every day, not on the BLS calendar. Most runs find nothing new and end with `NOCHANGE`.
+## When the labor task pulls
+
+Task Scheduler starts the labor task three times every day, but it pulls from BLS only when a release is due:
+
+- On the days BLS publishes the jobs report (Employment Situation) or the Consumer Price Index, from the 8:30 a.m. release time on. The dates are in `bin/bls_release_calendar.csv`.
+- On a later day, if the data file has not changed since the most recent release. This catches up after the machine was off or a pull failed.
+
+On every other day the run logs `SKIP` with the date of the next release and contacts nothing but GitHub.
+
+**Once a year:** add the next year's dates to `bin/bls_release_calendar.csv` from the BLS release schedule (bls.gov/schedule/news_release/). If the calendar runs out, the task goes back to pulling on every run and says so in the log, so the pages do not go stale.
+
+To pull outside the calendar, run `python C:\Users\Research\site-automation\run_update.py labor --force`.
 
 ## Requirements
 

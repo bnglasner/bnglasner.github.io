@@ -109,7 +109,7 @@ Correction to the May audit: NBER lists w29823 (March 2022), the working-paper v
 - **JSON-LD Person facts:** `_config.yml` `person:` (jobTitle, worksFor, affiliation, sameAs). Keep it in sync with the CV and the EIG bio.
 - **Updated by scheduled tasks on Ben's research machine** (since 2026-12-29; `bin/automation/README.md`). Never hand-edit either.
   - `_data/citations.yml`: Google Scholar counts, Mondays at 7:00 a.m. Eastern. The GitHub schedule was retired after seven of eight runs timed out; the workflow remains for manual runs.
-  - `assets/data/labor/`: BLS series for the Data section, checked three times a day and committed only when a number changed. `bin/validate_labor_data.py` gates both the task and the deploy.
+  - `assets/data/labor/`: BLS series for the Data section, pulled on jobs-report and CPI release days (`bin/bls_release_calendar.csv`, which needs next year's dates added each December) and committed only when a number changed. `bin/validate_labor_data.py` gates both the task and the deploy.
   - The tasks work in their own clone (`C:\Users\Research\site-automation\`) and push to `main`, which triggers the normal deploy. Logs are in that folder's `logs\`.
   - No page renders the file; only `bib-and-citations-sync` reads it.
 - **Repo-authoritative but pipeline-history:** `_data/publications.json`, `_data/mentions.json`, `_data/media.json`, `_data/cv_assets.json`.

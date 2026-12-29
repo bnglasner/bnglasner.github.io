@@ -79,7 +79,7 @@ dated by Ben; there is none yet, so do not add one.
   <div class="data-section" id="how-this-updates">
     <h2>How this updates</h2>
     <p class="prose">
-      A scheduled script asks the BLS public data API for every series three times a day. When a value is new or revised, the script
+      A scheduled script asks the BLS public data API for every series on the days BLS publishes the jobs report and the Consumer Price Index. When a value is new or revised, the script
       checks the file for gaps and implausible values, saves it to this site's repository, and the site rebuilds. If a check fails, the
       pages keep the last good file.
     </p>
