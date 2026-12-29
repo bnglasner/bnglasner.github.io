@@ -10,7 +10,11 @@
 .highlight .o {
   color: #000000;
   font-weight: bold;
-} /* Operator */ /* Comment.Multiline */ /* Comment.Preproc */ /* Comment.Single */
+} /* Operator */ /* Comment.Multiline */ /* Comment.Preproc */
+.highlight .c1 {
+  color: #999988;
+  font-style: italic;
+} /* Comment.Single */
 .highlight .cs {
   color: #999999;
   font-weight: bold;
