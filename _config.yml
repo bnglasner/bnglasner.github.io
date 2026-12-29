@@ -264,7 +264,8 @@ jekyll-minifier:
   # spaces around + and - inside clamp()/calc(), which makes them invalid (the
   # hero headline fell back to 17px in production), so leave CSS to Sass.
   compress_css: false
-  exclude: ["robots.txt", "assets/js/search/*.js", "google5e955f21891ba0b1.html"]
+  # day-job: a self-contained game page with inline scripts and packed data; serve it byte-for-byte.
+  exclude: ["robots.txt", "assets/js/search/*.js", "google5e955f21891ba0b1.html", "day-job/index.html", "_pages/day-job.html"]
 
 # -----------------------------------------------------------------------------
 # Terser
