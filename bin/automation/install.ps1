@@ -6,7 +6,8 @@
 # It creates C:\Users\<you>\site-automation\ holding: run_update.py (a copy of the file
 # beside this one), a clone of the site used only by the tasks, a Python environment for
 # the Google Scholar script, and logs\. Then it registers two tasks for the current user:
-#   bnglasner-site-labor-data   daily at 8:40 a.m., 9:10 a.m. and 1:00 p.m.
+#   bnglasner-site-labor-data   starts daily at 8:40 a.m., 9:10 a.m. and 1:00 p.m., and pulls
+#                               only on BLS release days (bin/bls_release_calendar.csv)
 #   bnglasner-site-scholar      Mondays at 7:00 a.m.
 # Both run only while you are logged in, and catch up after a missed start.
 # To remove:  Unregister-ScheduledTask -TaskName bnglasner-site-labor-data, bnglasner-site-scholar -Confirm:$false

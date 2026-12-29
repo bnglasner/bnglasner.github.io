@@ -44,12 +44,13 @@ Each run does the same thing:
 4. If the files changed, commit them and push to `main`. The push triggers the site's normal deploy.
 5. Append one line to `C:\Users\Research\site-automation\logs\`.
 
-| Task                        | Script                            | When (Eastern)                              | Changes                    |
-| --------------------------- | --------------------------------- | ------------------------------------------- | -------------------------- |
-| `bnglasner-site-labor-data` | `bin/update_labor_data.py`        | Daily at 8:40 a.m., 9:10 a.m. and 1:00 p.m. | `assets/data/labor/*.json` |
-| `bnglasner-site-scholar`    | `bin/update_scholar_citations.py` | Mondays at 7:00 a.m.                        | `_data/citations.yml`      |
+| Task                        | Script                            | When (Eastern)                          | Changes                    |
+| --------------------------- | --------------------------------- | --------------------------------------- | -------------------------- |
+| `bnglasner-site-labor-data` | `bin/update_labor_data.py`        | BLS release days at 8:40, 9:10 and 1:00 | `assets/data/labor/*.json` |
+| `bnglasner-site-scholar`    | `bin/update_scholar_citations.py` | Mondays at 7:00 a.m.                    | `_data/citations.yml`      |
 
-- The labor task runs daily rather than on BLS's calendar. It commits only when a series has a new or revised value, so most runs do nothing. This also picks up CPI and the Employment Cost Index on their own release days.
+- The labor task pulls on jobs-report and CPI release days (changed 2026-12-29 at Ben's request; dates in `bin/bls_release_calendar.csv`, extended once a year). It also catches up on a later day if a release was missed. The Employment Cost Index, if added, needs its dates in the calendar.
+- Pages built from CPS microdata (Wages, phase 3) will instead be triggered by a check for a new IPUMS CPS monthly sample, built with that phase.
 - Both tasks run when Ben is logged in, and run at the next opportunity if the machine was off or asleep at the scheduled time.
 - The BLS key is read from `C:\Users\Research\Documents\.Renviron`. It is never written to the repo or the log.
 - The GitHub Actions schedule for citations is removed. The workflow stays for manual runs.

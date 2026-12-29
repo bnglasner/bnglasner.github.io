@@ -1480,7 +1480,7 @@
     }
     var updated = state.meta && state.meta.updated ? String(state.meta.updated).slice(0, 10).split("-") : null;
     if (updated && updated.length === 3 && MONTHS[Number(updated[1]) - 1]) {
-      text += " Last checked against BLS on " + MONTHS[Number(updated[1]) - 1] + " " + Number(updated[2]) + ", " + updated[0] + ".";
+      text += " Last updated from BLS on " + MONTHS[Number(updated[1]) - 1] + " " + Number(updated[2]) + ", " + updated[0] + ".";
     }
     return text.trim();
   }

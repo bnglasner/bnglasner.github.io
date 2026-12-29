@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
 """Run one scheduled site update on this machine: pull, validate, commit, push.
 
-    python run_update.py labor   [--no-push]
+    python run_update.py labor   [--no-push] [--force]
     python run_update.py scholar [--no-push]
+
+The labor job pulls only on BLS release days for the jobs report and the Consumer Price
+Index, listed in bin/bls_release_calendar.csv (see release_due). --force pulls anyway.
 
 Windows Task Scheduler calls the installed copy of this file (see install.ps1). It works
 only inside its own clone of the site, HOME/bnglasner.github.io, which it resets to
@@ -13,7 +16,7 @@ HOME/logs/<job>.log; the last line of a run is OK, NOCHANGE, SKIP or FAIL.
 
 HOME is the folder this file is installed in (C:\\Users\\Research\\site-automation).
 """
-import datetime, pathlib, shutil, subprocess, sys
+import csv, datetime, json, pathlib, shutil, subprocess, sys
 
 HOME = pathlib.Path(__file__).resolve().parent
 CLONE = HOME / "bnglasner.github.io"
@@ -28,10 +31,40 @@ class Fail(Exception):
     pass
 
 
+def release_due(calendar, meta, now):
+    """Decide whether the labor pull should run now. Returns (run, reason).
+
+    Run on a release day, from the 8:30 a.m. release time on. Also run on a later day
+    if the data file has not changed since the most recent release (the machine was off,
+    or the pull failed). Run every time if the calendar is missing or has no dates left,
+    so a calendar nobody extended costs extra checks, not stale pages.
+    """
+    try:
+        rows = sorted((datetime.date.fromisoformat(r["date"]), r["release"]) for r in csv.DictReader(open(calendar, encoding="utf-8")))
+    except (OSError, KeyError, ValueError) as e:
+        return True, f"release calendar unreadable ({e}); pulling anyway"
+    if not rows or rows[-1][0] < now.date():
+        return True, "release calendar has no dates left; pulling anyway. Add next year's dates to bin/bls_release_calendar.csv"
+    past = [r for r in rows if datetime.datetime.combine(r[0], datetime.time(8, 30)) <= now]
+    if not past:
+        return False, f"next release is {rows[0][1]} on {rows[0][0]}"
+    day, name = past[-1]
+    if day == now.date():
+        return True, f"release day: {name}"
+    try:
+        updated = datetime.datetime.fromisoformat(json.load(open(meta, encoding="utf-8"))["updated"]).replace(tzinfo=None)
+    except (OSError, KeyError, ValueError):
+        return True, "no readable meta.json; pulling"
+    if updated < datetime.datetime.combine(day, datetime.time(8, 30)):
+        return True, f"catching up on {name} of {day}"
+    nxt = next((r for r in rows if r[0] > now.date()), None)
+    return False, f"next release is {nxt[1]} on {nxt[0]}"
+
+
 def main():
     job = sys.argv[1] if len(sys.argv) > 1 else ""
     if job not in JOBS:
-        sys.exit("usage: run_update.py labor|scholar [--no-push]")
+        sys.exit("usage: run_update.py labor|scholar [--no-push] [--force]")
     push = "--no-push" not in sys.argv
     (HOME / "logs").mkdir(exist_ok=True)
     log = open(HOME / "logs" / f"{job}.log", "a", encoding="utf-8")
@@ -57,6 +90,12 @@ def main():
         if not (CLONE / J["needs"]).exists():
             say(f"SKIP  {J['needs']} is not on main yet")
             return 0
+        if job == "labor" and "--force" not in sys.argv:
+            due, why = release_due(CLONE / "bin/bls_release_calendar.csv", CLONE / "assets/data/labor/meta.json", datetime.datetime.now())
+            if not due:
+                say(f"SKIP  {why}")
+                return 0
+            say(why)
         if job == "labor":
             old = HOME / "logs" / "series.previous.json"
             cur = CLONE / "assets/data/labor/series.json"
