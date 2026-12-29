@@ -1,11 +1,12 @@
 # Scheduled updates on Ben's research machine
 
-Two Windows scheduled tasks keep generated data on the site current. They replaced GitHub's scheduler on 2026-12-29: GitHub started the weekly job 9 to 20 hours late, and Google Scholar throttled its runners.
+Three Windows scheduled tasks keep generated data on the site current. They replaced GitHub's scheduler on 2026-12-29: GitHub started the weekly job 9 to 20 hours late, and Google Scholar throttled its runners.
 
-| Task                        | Runs (Eastern)                               | Script                                                        | Files it may change   |
-| --------------------------- | -------------------------------------------- | ------------------------------------------------------------- | --------------------- |
-| `bnglasner-site-labor-data` | Daily at 8:40 a.m., 9:10 a.m., and 1:00 p.m. | `bin/update_labor_data.py`, then `bin/validate_labor_data.py` | `assets/data/labor/`  |
-| `bnglasner-site-scholar`    | Mondays at 7:00 a.m.                         | `bin/update_scholar_citations.py`                             | `_data/citations.yml` |
+| Task                        | Runs (Eastern)                               | Script                                                                                                | Files it may change   |
+| --------------------------- | -------------------------------------------- | ----------------------------------------------------------------------------------------------------- | --------------------- |
+| `bnglasner-site-labor-data` | Daily at 8:40 a.m., 9:10 a.m., and 1:00 p.m. | `bin/update_labor_data.py`, then `bin/validate_labor_data.py`                                         | `assets/data/labor/`  |
+| `bnglasner-site-scholar`    | Mondays at 7:00 a.m.                         | `bin/update_scholar_citations.py`                                                                     | `_data/citations.yml` |
+| `bnglasner-site-wages`      | Daily at 10:30 a.m.                          | `bin/wages/update_wages.R`, then `bin/wages/tables_to_json.py` and `bin/wages/validate_wages_data.py` | `assets/data/wages/`  |
 
 ## How a run works
 
@@ -42,3 +43,7 @@ Unregister-ScheduledTask -TaskName bnglasner-site-labor-data, bnglasner-site-sch
 ```
 
 To test without pushing, run `python C:\Users\Research\site-automation\run_update.py labor --no-push`.
+
+## The wages task
+
+The wages task checks IPUMS each morning for a new month of Current Population Survey microdata. On most days there is none and the run ends in seconds. When there is one, it reruns the public replication package behind the Wages page, which can take hours, then copies the package's tables into `assets/data/wages/`. The package, the microdata, and all intermediate files stay in `C:\Users\Research\site-automation\wages\` and are never committed. See `bin/wages/README.md`.

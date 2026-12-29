@@ -69,6 +69,14 @@ dated by Ben; there is none yet, so do not add one.
         men and women ages 25 to 54.
       </p>
     </div>
+    <div class="work-card work-card--academic">
+      <span class="work-card__eyebrow">Monthly</span>
+      <h2 class="work-card__title"><a href="{{ '/data/wages/' | relative_url }}">Wages</a></h2>
+      <p class="work-card__finding">
+        Hourly wages after inflation since 1982, across the wage distribution and by age, education, and sex, from Current Population
+        Survey microdata.
+      </p>
+    </div>
     <div class="work-card work-card--policy">
       <span class="work-card__eyebrow">Daily game</span>
       <h2 class="work-card__title"><a href="{{ '/day-job/' | relative_url }}">Day Job</a></h2>
@@ -97,7 +105,7 @@ dated by Ben; there is none yet, so do not add one.
     </p>
   </div>
 
-  <p class="data-note" id="coming-next">Coming next: Places, Wages, and Policy simulations.</p>
+  <p class="data-note" id="coming-next">Coming next: Places and Policy simulations.</p>
 </div>
 
 <script defer src="{{ '/assets/js/data-charts.js' | relative_url }}"></script>

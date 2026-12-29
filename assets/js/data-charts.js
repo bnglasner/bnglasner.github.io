@@ -1,14 +1,22 @@
 /*
- * Charts and stat tiles for the Data section (/data/, /data/jobs/, /data/groups/).
+ * Charts and stat tiles for the Data section (/data/ and the pages under it).
  *
- * One dependency-free script. It fetches assets/data/labor/series.json and
- * meta.json once, then fills every placeholder the page declares with data
+ * One dependency-free script. It fetches the series.json and meta.json a page
+ * names once, then fills every placeholder the page declares with data
  * attributes. No number lives in a page: every value drawn here comes from
- * those two files, which bin/update_labor_data.py rewrites when BLS publishes.
+ * those two files. assets/data/labor/ is rewritten by bin/update_labor_data.py
+ * when BLS publishes; assets/data/wages/ by bin/wages/ when IPUMS posts a new
+ * month of the Current Population Survey.
  *
  * Vocabulary (see docs/plans/2026-12-29-data-dashboard.md):
  *
  *   Page root      [data-series-url][data-meta-url]   where the two files live
+ *                    data-ranges="1982|2000|2y"  range buttons: a start year, or 2y
+ *                    data-range-default="2000"   the one selected at load
+ *                    data-source-name, data-source-url  where the error state points
+ *                  meta.json may also carry: source (the source line), updated_label,
+ *                  gap_clause, and shade {from, to, label}, a span drawn behind every
+ *                  time series.
  *   Status line    [data-status]                      "Data through ..." or the error
  *   Range control  [data-range]                       filled with the three range buttons
  *   Stat tile      [data-tile="TOKEN"] data-label, data-compare="prior year"
@@ -52,13 +60,24 @@
   var TIMEOUT_MS = 8000;
   var BLS_URL = "https://www.bls.gov/";
 
-  var RANGES = [
-    { id: "2016", label: "Since 2016" },
-    { id: "2022", label: "Since 2022" },
-    { id: "2y", label: "Last two years" },
-  ];
+  // Range buttons: a four-digit id starts the charts in that January; "2y" shows the last two years.
+  var RANGES = (root.getAttribute("data-ranges") || "2016|2022|2y").split("|").map(function (id) {
+    return { id: id, label: id === "2y" ? "Last two years" : "Since " + id };
+  });
+  var SOURCE_NAME = root.getAttribute("data-source-name") || "the U.S. Bureau of Labor Statistics";
+  // The error state links here. Only an https address from the page is accepted.
+  var SOURCE_URL = BLS_URL;
+  try {
+    var declared = new URL(root.getAttribute("data-source-url") || BLS_URL);
+    if (declared.protocol === "https:") {
+      SOURCE_URL = declared.href;
+    }
+  } catch (error) {
+    SOURCE_URL = BLS_URL;
+  }
+  var SOURCE_LINK = root.getAttribute("data-source-link") || "bls.gov";
 
-  var UNIT_DECIMALS = { percent: 1, thousands: 0, dollars: 2, hours: 1, index: 1 };
+  var UNIT_DECIMALS = { percent: 1, thousands: 0, dollars: 2, hours: 1, index: 1, ratio: 2 };
 
   var state = {
     data: null,
@@ -66,7 +85,7 @@
     startYear: 0,
     startMonth: 0,
     length: 0,
-    range: "2022",
+    range: root.getAttribute("data-range-default") || "2022",
     cache: {},
     figures: [],
   };
@@ -326,10 +345,10 @@
   function rangeBounds() {
     var last = state.length - 1;
     var first = 0;
-    if (state.range === "2022") {
-      first = isoToIndex("2022-01");
-    } else if (state.range === "2y") {
+    if (state.range === "2y") {
       first = last - 24;
+    } else if (/^\d{4}$/.test(state.range)) {
+      first = isoToIndex(state.range + "-01");
     }
     return { first: Math.max(0, Math.min(first, last)), last: last };
   }
@@ -339,6 +358,9 @@
   // ---------------------------------------------------------------------
 
   function surveyOf(key) {
+    if (state.data.series[key].survey) {
+      return state.data.series[key].survey;
+    }
     var id = state.data.series[key].id || "";
     if (id.indexOf("CES") === 0) {
       return "payroll";
@@ -349,7 +371,7 @@
     return "household";
   }
 
-  var SURVEY_NAMES = { payroll: "Payroll survey", household: "Household survey", prices: "Price index" };
+  var SURVEY_NAMES = { payroll: "Payroll survey", household: "Household survey", prices: "Price index", wages: "Wage" };
 
   function sourceText(seriesList) {
     var through = (state.meta && state.meta.through) || {};
@@ -370,7 +392,7 @@
     var same = months.every(function (month) {
       return month === months[0];
     });
-    var text = "Source: U.S. Bureau of Labor Statistics.";
+    var text = "Source: " + ((state.meta && state.meta.source) || "U.S. Bureau of Labor Statistics") + ".";
     if (!months.length) {
       return text;
     }
@@ -451,9 +473,12 @@
     }
     var text = "";
     if (published.length) {
-      text = "No value is drawn for " + names(published) + ", which BLS did not publish.";
+      var clause = state.meta && state.meta.gap_clause;
+      text = "No value is drawn for " + names(published) + ", " + (clause || "which BLS did not publish") + ".";
       if (reasons.length) {
-        text += " BLS note: \u201c" + reasons.join("; ") + ".\u201d";
+        text += clause
+          ? " " + reasons[0].charAt(0).toUpperCase() + reasons.join("; ").slice(1) + "."
+          : " BLS note: \u201c" + reasons.join("; ") + ".\u201d";
       }
     }
     if (derived.length) {
@@ -462,16 +487,35 @@
     return text + " Gaps are left as breaks, not filled in.";
   }
 
+  // The note under a time series: what the shaded span marks, then any gaps.
+  function plotNote(seriesList, first, last) {
+    var shade = state.meta && state.meta.shade;
+    var text = "";
+    if (shade && isoToIndex(shade.to) > first && isoToIndex(shade.from) < last) {
+      text = "Shaded, " + isoToLabel(shade.from) + " to " + isoToLabel(shade.to) + ": " + shade.label + ".";
+    }
+    var gaps = gapNote(seriesList, first, last);
+    return text && gaps ? text + " " + gaps : text || gaps;
+  }
+
   function seriesIdsText(seriesList) {
     var ids = [];
+    var tables = [];
     seriesList.forEach(function (series) {
       tokenInputs(series.spec).forEach(function (key) {
         var id = state.data.series[key].id;
         if (id && ids.indexOf(id) < 0) {
           ids.push(id);
         }
+        var table = String(state.data.series[key].table || "").split(":")[0];
+        if (table && tables.indexOf(table) < 0) {
+          tables.push(table);
+        }
       });
     });
+    if (!ids.length) {
+      return tables.length ? "Replication package tables: " + tables.join(", ") + "." : "";
+    }
     return "BLS series: " + ids.join(", ") + ".";
   }
 
@@ -784,6 +828,16 @@
       label.textContent = tickLabels[position];
     });
 
+    // A span the data file marks, drawn behind the series (meta.json "shade").
+    var shade = state.meta && state.meta.shade;
+    if (shade && !hasBars) {
+      var from = Math.max(first, isoToIndex(shade.from));
+      var to = Math.min(last, isoToIndex(shade.to));
+      if (to > from) {
+        svgEl("rect", { class: "dc-shade", x: x(from), y: margin.top, width: x(to) - x(from), height: plotHeight }, svg);
+      }
+    }
+
     // X axis: a tick and a label at each January.
     var baseline = margin.top + plotHeight;
     var yearWidth = 12 * (hasBars ? band : step);
@@ -791,7 +845,10 @@
     for (var i = first; i <= last; i++) {
       var parts = monthParts(i);
       if (parts.month === 1) {
-        svgEl("line", { class: "dc-axis-tick", x1: x(i), x2: x(i), y1: baseline, y2: baseline + 5 }, svg);
+        // On a long span, tick only the labelled years; a tick every year turns into a hatch.
+        if (yearWidth >= 8 || parts.year % every === 0) {
+          svgEl("line", { class: "dc-axis-tick", x1: x(i), x2: x(i), y1: baseline, y2: baseline + 5 }, svg);
+        }
         if (parts.year % every === 0) {
           var anchor = x(i) > margin.left + plotWidth - 16 ? "end" : x(i) < margin.left + 16 ? "start" : "middle";
           var yearLabel = svgEl("text", { class: "dc-tick", x: x(i), y: baseline + 18, "text-anchor": anchor }, svg);
@@ -1066,7 +1123,7 @@
     var title = figureTitle(figure);
     fillFooter(figure, {
       title: title,
-      note: gapNote(seriesList, bounds.first, bounds.last),
+      note: plotNote(seriesList, bounds.first, bounds.last),
       source: sourceText(seriesList),
       csv: seriesCsv(seriesList),
       table: seriesTable(seriesList, bounds.first, bounds.last, title + ". " + figureUnit(figure)),
@@ -1130,7 +1187,7 @@
     });
     fillFooter(figure, {
       title: title,
-      note: gapNote(all, bounds.first, bounds.last),
+      note: plotNote(all, bounds.first, bounds.last),
       source: sourceText(all),
       csv: seriesCsv(all),
       table: seriesTable(all, bounds.first, bounds.last, title + ". " + figureUnit(figure)),
@@ -1460,7 +1517,7 @@
   function statusText() {
     var through = (state.meta && state.meta.through) || {};
     var parts = [];
-    ["payroll", "household", "prices"].forEach(function (survey) {
+    Object.keys(through).forEach(function (survey) {
       if (through[survey]) {
         parts.push({ survey: survey, month: through[survey] });
       }
@@ -1480,16 +1537,25 @@
     }
     var updated = state.meta && state.meta.updated ? String(state.meta.updated).slice(0, 10).split("-") : null;
     if (updated && updated.length === 3 && MONTHS[Number(updated[1]) - 1]) {
-      text += " Last checked against BLS on " + MONTHS[Number(updated[1]) - 1] + " " + Number(updated[2]) + ", " + updated[0] + ".";
+      text +=
+        " " +
+        ((state.meta && state.meta.updated_label) || "Last checked against BLS on") +
+        " " +
+        MONTHS[Number(updated[1]) - 1] +
+        " " +
+        Number(updated[2]) +
+        ", " +
+        updated[0] +
+        ".";
     }
     return text.trim();
   }
 
   function errorMessage(node, text) {
     clear(node);
-    node.appendChild(document.createTextNode(text + " The figures come from the U.S. Bureau of Labor Statistics, at "));
-    var link = el("a", null, "bls.gov");
-    link.href = BLS_URL;
+    node.appendChild(document.createTextNode(text + " The figures come from " + SOURCE_NAME + ", at "));
+    var link = el("a", null, SOURCE_LINK);
+    link.href = SOURCE_URL;
     link.rel = "noopener noreferrer";
     node.appendChild(link);
     node.appendChild(document.createTextNode("."));

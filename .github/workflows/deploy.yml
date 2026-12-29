@@ -87,6 +87,7 @@ jobs:
           python3 bin/check_writing_authors.py
           python3 bin/validate_data.py
           python3 bin/validate_labor_data.py
+          python3 bin/wages/validate_wages_data.py
       - name: Install and Build 🔧
         run: |
           export JEKYLL_ENV=production
