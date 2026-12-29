@@ -78,7 +78,10 @@
 } /* Name.Namespace */
 .highlight .nx {
   color: #d0d0d0;
-} /* Name.Other */ /* Name.Property */
+} /* Name.Other */
+.highlight .py {
+  color: #d0d0d0;
+} /* Name.Property */
 .highlight .nt {
   color: #6ab825;
   font-weight: bold;

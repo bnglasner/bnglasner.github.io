@@ -49,12 +49,12 @@ ninja.data = [{
         handler: () => {
           window.location.href = "/cv/";
         },
-      },{id: "nav-day-job",
-        title: "Day Job",
-        description: "A daily guessing game: name the occupation from what it pays and how its work divides across activities.",
+      },{id: "nav-data",
+        title: "Data",
+        description: "Current public statistics on U.S. jobs, pay, and unemployment, charted from Bureau of Labor Statistics data and updated automatically.",
         section: "Navigation",
         handler: () => {
-          window.location.href = "/day-job/";
+          window.location.href = "/data/";
         },
       },{
       id: "report-the-u-s-retirement-system-fast-facts",
