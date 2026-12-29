@@ -1,0 +1,11 @@
+{
+  "updated": "2026-12-29T10:52:13-05:00",
+  "through": {
+    "payroll": "2026-11",
+    "household": "2026-11",
+    "prices": "2026-11"
+  },
+  "source": "U.S. Bureau of Labor Statistics, public data API",
+  "changed_values": 5867,
+  "first_pull": true
+}

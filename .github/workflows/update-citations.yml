@@ -2,10 +2,10 @@ name: Update Google Scholar Citations
 
 # Refreshes _data/citations.yml from Google Scholar. The file is not rendered on
 # the site; it feeds the bib-and-citations-sync skill's triage of Scholar-only
-# titles. Weekly is plenty: counts move slowly and Scholar throttles CI runners.
+# titles. Manual runs only: since 2026-12-29 the weekly refresh runs from Ben's
+# research machine (bin/automation/), because Scholar throttled the CI runners
+# and seven of the last eight scheduled runs here timed out.
 on:
-  schedule:
-    - cron: "17 6 * * 1" # Monday 06:17 UTC
   workflow_dispatch:
 
 permissions:

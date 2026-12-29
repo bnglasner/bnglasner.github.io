@@ -1,0 +1,46 @@
+id,key,label,group,unit
+CES0000000001,payrolls,Nonfarm payroll employment,headline,thousands
+LNS14000000,unemp,Unemployment rate,headline,percent
+LNS13327709,u6,U-6 underemployment rate,headline,percent
+LNS11300000,lfpr,Labor force participation rate,headline,percent
+LNS12300000,epop,Employment-population ratio,headline,percent
+LNS11300060,lfpr_prime,Participation rate ages 25 to 54,headline,percent
+LNS12300060,epop_prime,Employment rate ages 25 to 54,headline,percent
+CES0500000003,ahe,Average hourly earnings private,pay,dollars
+CES0500000008,ahe_prod,Average hourly earnings production and nonsupervisory,pay,dollars
+CES0500000002,hours,Average weekly hours private,pay,hours
+CUSR0000SA0,cpi,Consumer Price Index all items,prices,index
+LNS13000000,unemployed,Unemployed people,slack,thousands
+LNS13008636,ltu,Unemployed 27 weeks or more,slack,thousands
+LNS12032194,pter,Part time for economic reasons,slack,thousands
+CES6056132001,temp,Temporary help services employment,slack,thousands
+CES0500000001,ind_private,Total private,industry,thousands
+CES1000000001,ind_mining,Mining and logging,industry,thousands
+CES2000000001,ind_construction,Construction,industry,thousands
+CES3000000001,ind_manufacturing,Manufacturing,industry,thousands
+CES4000000001,ind_trade,Trade transportation and utilities,industry,thousands
+CES5000000001,ind_information,Information,industry,thousands
+CES5500000001,ind_finance,Financial activities,industry,thousands
+CES6000000001,ind_professional,Professional and business services,industry,thousands
+CES6500000001,ind_edhealth,Private education and health services,industry,thousands
+CES7000000001,ind_leisure,Leisure and hospitality,industry,thousands
+CES8000000001,ind_other,Other services,industry,thousands
+CES9000000001,ind_government,Government,industry,thousands
+LNS14000025,unemp_men,Men 20 and older,unemp_sex,percent
+LNS14000026,unemp_women,Women 20 and older,unemp_sex,percent
+LNS14000003,unemp_white,White,unemp_race,percent
+LNS14000006,unemp_black,Black,unemp_race,percent
+LNS14000009,unemp_hispanic,Hispanic,unemp_race,percent
+LNS14032183,unemp_asian,Asian,unemp_race,percent
+LNS14000012,unemp_1619,Ages 16 to 19,unemp_age,percent
+LNS14000036,unemp_2024,Ages 20 to 24,unemp_age,percent
+LNS14000060,unemp_2554,Ages 25 to 54,unemp_age,percent
+LNS14024230,unemp_55,Ages 55 and older,unemp_age,percent
+LNS14027659,unemp_lths,Less than high school,unemp_educ,percent
+LNS14027660,unemp_hs,High school diploma,unemp_educ,percent
+LNS14027689,unemp_somecol,Some college or associate degree,unemp_educ,percent
+LNS14027662,unemp_ba,Bachelor's degree or higher,unemp_educ,percent
+LNS11300061,lfpr_prime_men,Men 25 to 54,lfpr_prime_sex,percent
+LNS11300062,lfpr_prime_women,Women 25 to 54,lfpr_prime_sex,percent
+LNS12300061,epop_prime_men,Men 25 to 54,epop_prime_sex,percent
+LNS12300062,epop_prime_women,Women 25 to 54,epop_prime_sex,percent

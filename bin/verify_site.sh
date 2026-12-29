@@ -19,6 +19,7 @@ python3 bin/check_writing_authors.py
 
 echo "==> 2/6 data schema validation"
 python3 bin/validate_data.py
+python3 bin/validate_labor_data.py
 
 echo "==> 3/6 headless Jekyll build (no server)"
 # Builds into _site_verify (gitignored) so the dev server's _site/ is untouched.
