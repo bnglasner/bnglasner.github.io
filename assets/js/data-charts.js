@@ -65,7 +65,16 @@
     return { id: id, label: id === "2y" ? "Last two years" : "Since " + id };
   });
   var SOURCE_NAME = root.getAttribute("data-source-name") || "the U.S. Bureau of Labor Statistics";
-  var SOURCE_URL = root.getAttribute("data-source-url") || BLS_URL;
+  // The error state links here. Only an https address from the page is accepted.
+  var SOURCE_URL = BLS_URL;
+  try {
+    var declared = new URL(root.getAttribute("data-source-url") || BLS_URL);
+    if (declared.protocol === "https:") {
+      SOURCE_URL = declared.href;
+    }
+  } catch (error) {
+    SOURCE_URL = BLS_URL;
+  }
   var SOURCE_LINK = root.getAttribute("data-source-link") || "bls.gov";
 
   var UNIT_DECIMALS = { percent: 1, thousands: 0, dollars: 2, hours: 1, index: 1, ratio: 2 };
