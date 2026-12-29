@@ -36,6 +36,10 @@
 @use "new-fonts";
 @use "system";
 
+// Data section (/data/): stat tiles, figures, range control, data tables.
+// Plain CSS, loaded after system so it can lean on the same tokens.
+@use "data";
+
 // Other specialized styles
 @use "distill";
 @use "cv";

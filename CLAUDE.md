@@ -55,7 +55,7 @@ Standing rules every task should respect, regardless of which skill or agent is 
 
 - Do not present co-authored work as solo. Every entry in `_data/writing.yml` must carry an `authors` field. A pre-commit hook enforces this.
 - Do not surface non-Ben content on the personal site. The EIG-Research GitHub organization is the only institutional carve-out.
-- Do not overwrite `_data/publications.json`, `_data/mentions.json`, `_data/media.json`, or `_data/cv_assets.json` by hand — they are outputs of the retired profile-sync pipeline (now repo-authoritative; leave alone unless asked). Do not edit `_data/citations.yml` at all; it is updated by `.github/workflows/update-citations.yml`. `.claude/settings.json` enforces both.
+- Do not overwrite `_data/publications.json`, `_data/mentions.json`, `_data/media.json`, or `_data/cv_assets.json` by hand — they are outputs of the retired profile-sync pipeline (now repo-authoritative; leave alone unless asked). Do not edit `_data/citations.yml` or `assets/data/labor/` at all; scheduled tasks on Ben's research machine update them (`bin/automation/README.md`). `.claude/settings.json` enforces both.
 - Do not commit `_site/`, `.jekyll-cache/`, or other generated output (already in `.gitignore`).
 - Do not modify `_config.yml` `url` or `baseurl` without updating both together.
 

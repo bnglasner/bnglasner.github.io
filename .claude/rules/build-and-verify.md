@@ -57,7 +57,7 @@ Two pairs of fields must be updated together, never one without the other:
 - **`deploy.yml`** (push to `main` and PRs): validates data schemas (`check_writing_authors.py`, `validate_data.py`), builds with the latest Ruby 3.3.x, purges CSS, runs `check_internal_links.py` over the production `_site`, then publishes to `gh-pages`. PRs run every gate but skip the publish. A schema or link failure blocks the deploy.
 - **`prettier.yml`** (push to `main` and PRs): `prettier . --check` with the lockfile versions.
 - **`codeql.yml`** (push, PR, weekly): JavaScript and Ruby, ignoring vendored `assets/js/distillpub/` and `assets/libs/`.
-- **`update-citations.yml`** (weekly, Monday): refreshes `_data/citations.yml` from Google Scholar and commits only when counts changed. A Scholar or dependency failure now fails the run (red) instead of reporting success. Its commits use `GITHUB_TOKEN`, so they do not trigger a deploy; that is fine because no page renders `citations.yml`.
+- **`update-citations.yml`** (manual dispatch only): refreshes `_data/citations.yml` from Google Scholar. The weekly refresh, and the labor data refresh for `/data/`, run as scheduled tasks on Ben's research machine and push to `main` (`bin/automation/README.md`), so their commits do trigger a deploy.
 - **`axe.yml`** (manual dispatch only): accessibility scan of the built site.
 - **Dependabot** (`.github/dependabot.yml`): monthly grouped version-update PRs for Actions, Bundler, npm, and pip.
 

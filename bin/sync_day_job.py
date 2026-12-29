@@ -3,7 +3,7 @@
 
 The game is one self-contained HTML file built outside this repo (holiday-lab/day-job: `python code/03_pack.py`
 writes day-job.html). This script copies it to _pages/day-job.html under front matter that gives it the /day-job/
-address and a tab in the top navigation. The body sits inside a Liquid raw block so Jekyll passes it through untouched.
+address. The Data hub (/data/) links to it. The body sits inside a Liquid raw block so Jekyll passes it through untouched.
 
 Usage: python3 bin/sync_day_job.py /path/to/day-job.html
 """
@@ -14,8 +14,7 @@ layout: none
 permalink: /day-job/
 title: Day Job
 description: "A daily guessing game: name the occupation from what it pays and how its work divides across activities."
-nav: true
-nav_order: 7
+nav: false
 ---
 """
 src = pathlib.Path(sys.argv[1]).read_text(encoding="utf-8")
