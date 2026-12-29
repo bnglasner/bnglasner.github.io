@@ -328,6 +328,12 @@
   shape-rendering: crispEdges;
 }
 
+/* A span the data file marks (meta.json "shade"), behind the series. */
+.dc-shade {
+  fill: var(--paper-hairline-soft);
+  opacity: 0.6;
+}
+
 .dc-grid--zero {
   stroke: var(--paper-muted-soft);
 }

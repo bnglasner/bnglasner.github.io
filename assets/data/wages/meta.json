@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-29T15:48:23-05:00",
+  "through": {
+    "wages": "2026-11"
+  },
+  "source": "Benjamin Glasner, Economic Innovation Group, from IPUMS-CPS microdata",
+  "source_name": "the replication package on GitHub",
+  "source_url": "https://github.com/EIG-Research/EIG-Wage-Figure-Explain-Everything-replication",
+  "updated_label": "Last rebuilt on",
+  "gap_clause": "which has no survey data",
+  "shade": {
+    "from": "2020-03",
+    "to": "2021-12",
+    "label": "Pandemic: job losses changed who was employed"
+  },
+  "dollars": "December 2025 dollars, PCE price index"
+}

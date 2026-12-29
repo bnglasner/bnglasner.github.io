@@ -3,6 +3,7 @@
 
     python run_update.py labor   [--no-push]
     python run_update.py scholar [--no-push]
+    python run_update.py wages   [--no-push]
 
 Windows Task Scheduler calls the installed copy of this file (see install.ps1). It works
 only inside its own clone of the site, HOME/bnglasner.github.io, which it resets to
@@ -21,7 +22,10 @@ VENV_PY = HOME / "venv" / "Scripts" / "python.exe"
 JOBS = {
     "labor": dict(paths=["assets/data/labor"], needs="bin/update_labor_data.py", message="chore: Update labor market data"),
     "scholar": dict(paths=["_data/citations.yml"], needs="bin/update_scholar_citations.py", message="Update Google Scholar citations"),
+    "wages": dict(paths=["assets/data/wages"], needs="bin/wages/update_wages.R", message="chore: Update wage data"),
 }
+WAGES = HOME / "wages"  # working area of bin/wages/update_wages.R: the replication package and the microdata, never committed
+RSCRIPT = next(iter(sorted(pathlib.Path("C:/Program Files/R").glob("R-*/bin/Rscript.exe"), reverse=True)), "Rscript")
 
 
 class Fail(Exception):
@@ -31,7 +35,7 @@ class Fail(Exception):
 def main():
     job = sys.argv[1] if len(sys.argv) > 1 else ""
     if job not in JOBS:
-        sys.exit("usage: run_update.py labor|scholar [--no-push]")
+        sys.exit("usage: run_update.py labor|scholar|wages [--no-push]")
     push = "--no-push" not in sys.argv
     (HOME / "logs").mkdir(exist_ok=True)
     log = open(HOME / "logs" / f"{job}.log", "a", encoding="utf-8")
@@ -64,6 +68,17 @@ def main():
                 shutil.copyfile(cur, old)
             say(run([sys.executable, "bin/update_labor_data.py"], 300).splitlines()[0])
             say(run([sys.executable, "bin/validate_labor_data.py"] + (["--against", str(old)] if old.exists() else []), 60))
+        elif job == "wages":
+            # update_wages.R asks IPUMS whether a new CPS month exists and, only then, reruns the
+            # replication package (hours). Its last line is NOCHANGE, "OK through YYYY-MM" or FAIL.
+            old = HOME / "logs" / "wages.previous.json"
+            cur = CLONE / "assets/data/wages/series.json"
+            if cur.exists():
+                shutil.copyfile(cur, old)
+            out = run([str(RSCRIPT), "bin/wages/update_wages.R", "--working-dir", str(WAGES)], 6 * 3600)
+            say((out.splitlines() or ["no output"])[-1][:300])
+            say(run([sys.executable, "bin/wages/tables_to_json.py", str(WAGES / "package" / "output" / "tables")], 120).splitlines()[0])
+            say(run([sys.executable, "bin/wages/validate_wages_data.py"] + (["--against", str(old)] if old.exists() else []), 60))
         else:
             if not VENV_PY.exists():
                 raise Fail(f"{VENV_PY} is missing; run install.ps1")

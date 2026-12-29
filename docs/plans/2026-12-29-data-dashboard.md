@@ -21,14 +21,14 @@ A Data section that gives current reads on the labor market, wages, and the geog
 
 ## Sections
 
-| Page                  | Address              | Content                                                                                                                                                                                     | Source                    | Phase |
-| --------------------- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | ----- |
-| Hub                   | `/data/`             | Latest headline numbers, links to each page, the Day Job card, "data through" dates                                                                                                         | all                       | 1     |
-| Jobs report           | `/data/jobs/`        | Payroll change, unemployment, U-6, prime-age employment rate, participation, hourly pay growth (nominal and real), jobs by industry, long-term unemployment, part-time for economic reasons | BLS API                   | 1     |
-| Labor market by group | `/data/groups/`      | Unemployment by sex, race and ethnicity, age, and education; participation and employment rates by sex and age                                                                              | BLS API                   | 1     |
-| Places                | `/data/places/`      | County wages and jobs (QCEW), county unemployment (LAUS), transfer income share (BEA), SNAP reach, state minimum wages, EITC claims (IRS)                                                   | public downloads and APIs | 2     |
-| Wages                 | `/data/wages/`       | Real pay and the Employment Cost Index, then the wage distribution by age and education                                                                                                     | BLS, FRED, CPS microdata  | 3     |
-| Policy simulations    | `/data/simulations/` | The 80-80 subsidy by state, a $25 floor by county, labeled as modeled                                                                                                                       | EIG model, holiday-lab    | 4     |
+| Page                  | Address              | Content                                                                                                                                                                                                                                                                                   | Source                    | Phase     |
+| --------------------- | -------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- | --------- |
+| Hub                   | `/data/`             | Latest headline numbers, links to each page, the Day Job card, "data through" dates                                                                                                                                                                                                       | all                       | 1         |
+| Jobs report           | `/data/jobs/`        | Payroll change, unemployment, U-6, prime-age employment rate, participation, hourly pay growth (nominal and real), jobs by industry, long-term unemployment, part-time for economic reasons                                                                                               | BLS API                   | 1         |
+| Labor market by group | `/data/groups/`      | Unemployment by sex, race and ethnicity, age, and education; participation and employment rates by sex and age                                                                                                                                                                            | BLS API                   | 1         |
+| Places                | `/data/places/`      | County wages and jobs (QCEW), county unemployment (LAUS), transfer income share (BEA), SNAP reach, state minimum wages, EITC claims (IRS)                                                                                                                                                 | public downloads and APIs | 2         |
+| Wages                 | `/data/wages/`       | Real hourly wages since 1982 by percentile, age, education third, and sex, from Ben's public replication package (decided 2026-12-29: use the published EIG method, not EPI's and not a new one). Published BLS series (Employment Cost Index, median weekly earnings) can be added later | CPS microdata via IPUMS   | 3 (built) |
+| Policy simulations    | `/data/simulations/` | The 80-80 subsidy by state, a $25 floor by county, labeled as modeled                                                                                                                                                                                                                     | EIG model, holiday-lab    | 4         |
 
 Not to be shown: unpublished EIG work, purchased election data, anything read straight from a repo marked internal, and unreviewed modeled estimates presented as measurements.
 
@@ -83,5 +83,5 @@ Each run does the same thing:
 ## Open items for Ben
 
 - EIG: this overlaps EIG's own jobs-day work, and phase 4 uses EIG's model. Ben decides whether to clear it with EIG.
-- Wage method for phase 3: the two existing pipelines differ from each other and from EPI.
+- Wage method for phase 3: settled 2026-12-29. The page runs the public replication package unmodified.
 - New pulls needed later: JOLTS, jobless claims, state payrolls, a current state safety-net policy table.

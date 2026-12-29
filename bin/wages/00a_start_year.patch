@@ -1,0 +1,13 @@
+Reference only. run_stage.R applies this change in memory when update_wages.R runs an
+incremental update; no file in the package clone is edited. The year is 2023 unless a
+sample from an earlier year changed.
+
+--- a/code/00a_download-ipums-cps.R
++++ b/code/00a_download-ipums-cps.R
+@@ -37,5 +37,5 @@
+
+ collection_chr       <- "cps"
+-extract_start_year_int <- 1982L
++extract_start_year_int <- 2023L
+ extract_timeout_sec_num <- 3600
+

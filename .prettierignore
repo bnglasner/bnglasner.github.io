@@ -39,3 +39,4 @@ _pages/day-job.html
 
 # Labor market data for /data/: written by bin/update_labor_data.py; do not reformat
 assets/data/labor/
+assets/data/wages/
