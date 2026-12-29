@@ -108,6 +108,12 @@
   }
 }
 
+// Two-word labels ("Day Job") must not break onto a second line: at 768 to
+// 991px the flex row would rather wrap a label than use the free space.
+.navbar .navbar-nav .nav-item .nav-link {
+  white-space: nowrap;
+}
+
 .navbar-toggler {
   .icon-bar {
     display: block;
