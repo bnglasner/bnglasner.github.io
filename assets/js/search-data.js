@@ -49,6 +49,13 @@ ninja.data = [{
         handler: () => {
           window.location.href = "/cv/";
         },
+      },{id: "nav-day-job",
+        title: "Day Job",
+        description: "A daily guessing game: name the occupation from what it pays and how its work divides across activities.",
+        section: "Navigation",
+        handler: () => {
+          window.location.href = "/day-job/";
+        },
       },{
       id: "report-the-u-s-retirement-system-fast-facts",
       title: "The U.S. Retirement System: Fast Facts",
