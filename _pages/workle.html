@@ -150,7 +150,7 @@ button.wide{display:block;width:100%;height:48px}.cd{margin:8px 0 0;text-align:c
 <main id="main">
 <div id="prac" hidden><span><b id="pb">Practice round.</b><span id="pt"> Does not count in your stats.</span></span><button id="daily">Back to today's job</button></div>
 <section id="lk" hidden aria-label="Job looked up"><p class="mut sm" id="lsp">Looking jobs up before you solve today's job can give it away.</p><p class="eyebrow" id="lkf"></p><h2 id="lkt"></h2><button class="txt" id="lkc">Copy link</button></section>
-<section class="clue" id="c1" aria-label="Pay clue"><p class="eyebrow" id="paylab">Full-time, year-round pay, 25th to 75th percentile</p><p class="pay" id="pay"></p><p class="mut" id="top" hidden>The Census Bureau hides the very highest earnings, so the top figure is a minimum.</p></section>
+<section class="clue" id="c1" aria-label="Pay clue"><p class="eyebrow" id="paylab">Pay within this job: full-time, year-round workers, 25th to 75th percentile</p><p class="pay" id="pay"></p><p class="mut" id="top" hidden>The Census Bureau hides the very highest earnings, so the top figure is a minimum.</p></section>
 <section class="clue" id="c2" aria-label="Task clue"><h2 class="eyebrow" id="maplab">The work, by share of task mix</h2><div id="map" role="group" aria-labelledby="maplab"></div><div class="key" id="key"></div></section>
 <form id="f" autocomplete="off" aria-label="Your guess"><div class="pick"><label class="vh" for="q" id="ql">Guess a job</label><input id="q" type="text" role="combobox" aria-expanded="false" aria-controls="list" aria-autocomplete="list" placeholder="Type a job, such as teacher" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go"><div id="pop" hidden><p id="fitn" hidden></p><ul id="list" role="listbox" aria-label="Jobs" hidden></ul></div></div><button class="p" id="go" disabled>Guess</button></form>
 <div id="strip" hidden><span class="an" id="san"></span><span class="sc" id="ssc"></span><button class="p" id="see">See result</button></div>
@@ -159,7 +159,7 @@ button.wide{display:block;width:100%;height:48px}.cd{margin:8px 0 0;text-align:c
 <ol class="board" id="gs" aria-label="Your guesses"></ol><p class="more" id="pm"><button class="txt" id="free">Play a practice round</button><button class="txt" id="lookb">Look up a job</button></p><div class="vh" id="live" aria-live="polite"></div>
 <section id="done" hidden aria-label="More about the job"></section>
 <details id="ab"><summary>About these clues</summary>
-<p class="mut sm"><b>Pay.</b> Of full-time, year-round workers in the job, a quarter earn less than this range and a quarter earn more. Before tax, in 2024 dollars.</p>
+<p class="mut sm"><b>Pay.</b> The range compares people in this job with each other, not with all workers. Of full-time, year-round workers in the job, a quarter earn less than this range and a quarter earn more. Before tax, in 2024 dollars.</p>
 <p class="mut sm"><b>Picture.</b> A bigger tile is a bigger share of the job's task mix, based on O*NET® ratings of importance, relevance, and frequency. It is not a share of hours, because O*NET does not measure time spent. The smallest activities are grouped as "Everything else". Under each activity are examples of it from O*NET. They are the ones done in the most occupations, and are not chosen to fit this job.</p>
 <table><thead><tr><th scope="col">Activity</th><th scope="col">Kind</th><th scope="col">Share</th></tr></thead><tbody id="tl"></tbody></table></details>
 <footer><div class="axis" aria-hidden="true"></div>
