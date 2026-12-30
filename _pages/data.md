@@ -79,7 +79,7 @@ dated by Ben; there is none yet, so do not add one.
     </div>
     <div class="work-card work-card--policy">
       <span class="work-card__eyebrow">Daily game</span>
-      <h2 class="work-card__title"><a href="{{ '/day-job/' | relative_url }}">Day Job</a></h2>
+      <h2 class="work-card__title"><a href="{{ '/workle/' | relative_url }}">Workle</a></h2>
       <p class="work-card__finding">A daily game: name the occupation from its pay and task mix.</p>
     </div>
   </div>
