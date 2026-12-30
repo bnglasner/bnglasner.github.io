@@ -265,7 +265,16 @@ jekyll-minifier:
   # hero headline fell back to 17px in production), so leave CSS to Sass.
   compress_css: false
   # day-job: a self-contained game page with inline scripts and packed data; serve it byte-for-byte.
-  exclude: ["robots.txt", "assets/js/search/*.js", "google5e955f21891ba0b1.html", "day-job/index.html", "_pages/day-job.html"]
+  exclude:
+    [
+      "robots.txt",
+      "assets/js/search/*.js",
+      "google5e955f21891ba0b1.html",
+      "day-job/index.html",
+      "_pages/day-job.html",
+      "workle/index.html",
+      "_pages/workle.html",
+    ]
 
 # -----------------------------------------------------------------------------
 # Terser
